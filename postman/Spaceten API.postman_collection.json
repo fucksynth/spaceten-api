@@ -1,0 +1,2665 @@
+{
+  "info": {
+    "name": "Spaceten API",
+    "description": "Unofficial Postman collection for the Spaceten API (https://144.31.192.138/api/v1). Public GET endpoints work without auth. Write requests need a session cookie, the X-SpaceTen-Request: 1 header and a matching Origin: https://144.31.192.138. Set the cookie variable or use the site origin in a browser/WebView.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://144.31.192.138/api/v1"
+    },
+    {
+      "key": "username",
+      "value": "nova"
+    },
+    {
+      "key": "user_id",
+      "value": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "key": "entry_id",
+      "value": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "key": "comment_id",
+      "value": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "key": "conversation_id",
+      "value": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "key": "message_id",
+      "value": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "key": "media_id",
+      "value": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "key": "link_id",
+      "value": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "key": "session_id",
+      "value": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "key": "relationship_id",
+      "value": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "key": "banner_id",
+      "value": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "key": "kind",
+      "value": "blog"
+    },
+    {
+      "key": "placement",
+      "value": "blog"
+    },
+    {
+      "key": "mark",
+      "value": "like"
+    },
+    {
+      "key": "cookie",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Current user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Who is signed in. 401 without a session cookie."
+          }
+        },
+        {
+          "name": "Get captcha",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/captcha",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "captcha"
+              ]
+            },
+            "description": "Returns {id, image}; one-time captcha for login, signup, posts."
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Sets the session cookie. May return {ticket} if a second factor is required.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"secret\",\n  \"captcha_id\": \"<captcha_id>\",\n  \"captcha\": \"<text>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Login factor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login/factor",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login",
+                "factor"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket\": \"<ticket>\",\n  \"code\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"secret\",\n  \"captcha_id\": \"<captcha_id>\",\n  \"captcha\": \"<text>\",\n  \"display_name\": \"Name\",\n  \"username\": null,\n  \"agree\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Register confirm",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/register/confirm",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register",
+                "confirm"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket\": \"<ticket>\",\n  \"code\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Password reset request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/password/reset",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "password",
+                "reset"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"captcha_id\": \"<captcha_id>\",\n  \"captcha\": \"<text>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Password reset confirm",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/password/reset/confirm",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "password",
+                "reset",
+                "confirm"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket\": \"<ticket>\",\n  \"code\": \"123456\",\n  \"new_password\": \"new-password-12+\",\n  \"factor\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Account settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/account",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "account"
+              ]
+            },
+            "description": "Contains the account e-mail - do not log."
+          }
+        },
+        {
+          "name": "Update account",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/account",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "account"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"secret\",\n  \"new_password\": null,\n  \"email\": null,\n  \"username\": null,\n  \"display_name\": null,\n  \"verify_email\": false,\n  \"factor\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Confirm account change",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/account/confirm",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "account",
+                "confirm"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket\": \"<ticket>\",\n  \"code\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Sessions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "sessions"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Revoke session",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/sessions/{{session_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "sessions",
+                "{{session_id}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "2FA setup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/2fa/setup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "2fa",
+                "setup"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"secret\",\n  \"factor\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2FA enable",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/2fa/enable",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "2fa",
+                "enable"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket\": \"<ticket>\",\n  \"code\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2FA backup codes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/2fa/backup-codes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "2fa",
+                "backup-codes"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"secret\",\n  \"factor\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2FA disable",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/2fa/disable",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "2fa",
+                "disable"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"secret\",\n  \"factor\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "QR login issue",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/qr",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "qr"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"factor\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "QR login consume",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/qr/consume",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "qr",
+                "consume"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"<token>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Account delete request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/account/delete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "account",
+                "delete"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"secret\",\n  \"factor\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Account delete confirm",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/account/delete/confirm",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "account",
+                "delete",
+                "confirm"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket\": \"<ticket>\",\n  \"code\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "People & Profile",
+      "item": [
+        {
+          "name": "List people",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/people",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "people"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "4",
+                  "disabled": false
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "view",
+                  "value": "all",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Get profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/people/{{username}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "people",
+                "{{username}}"
+              ],
+              "query": [
+                {
+                  "key": "count_view",
+                  "value": "false",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Friends of person",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/people/{{user_id}}/friends",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "people",
+                "{{user_id}}",
+                "friends"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Update own profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/me/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "profile"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"reading the docs\",\n  \"mood\": \"calm\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Replace links",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/me/links",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "links"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"links\": [\n    {\n      \"label\": \"GitHub\",\n      \"url\": \"https://github.com/\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete link",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/me/links/{{link_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "links",
+                "{{link_id}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Attach theme media",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/me/profile/theme-media/{{media_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "profile",
+                "theme-media",
+                "{{media_id}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Detach theme media",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/me/profile/theme-media/{{media_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "profile",
+                "theme-media",
+                "{{media_id}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Profile comments (threaded)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/people/{{user_id}}/comments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "people",
+                "{{user_id}}",
+                "comments"
+              ],
+              "query": [
+                {
+                  "key": "threaded",
+                  "value": "true",
+                  "disabled": false
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Post profile comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/people/{{user_id}}/comments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "people",
+                "{{user_id}}",
+                "comments"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body\": \"Hello!\",\n  \"media\": [],\n  \"parent_id\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Entries",
+      "item": [
+        {
+          "name": "Feed: blogs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/entries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "entries"
+              ],
+              "query": [
+                {
+                  "key": "kind",
+                  "value": "blog",
+                  "disabled": false
+                },
+                {
+                  "key": "compact",
+                  "value": "true",
+                  "disabled": false
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Feed: layouts popular",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/entries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "entries"
+              ],
+              "query": [
+                {
+                  "key": "kind",
+                  "value": "layout",
+                  "disabled": false
+                },
+                {
+                  "key": "compact",
+                  "value": "true",
+                  "disabled": false
+                },
+                {
+                  "key": "view",
+                  "value": "popular",
+                  "disabled": false
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Get entry",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/entries/{{entry_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "entries",
+                "{{entry_id}}"
+              ],
+              "query": [
+                {
+                  "key": "kind",
+                  "value": "{{kind}}",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Create entry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/entries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "entries"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"blog\",\n  \"title\": \"Title\",\n  \"body\": \"Text\",\n  \"visibility\": \"public\",\n  \"allow_comments\": true,\n  \"category_id\": null,\n  \"media\": [],\n  \"captcha_id\": \"<captcha_id>\",\n  \"captcha\": \"<text>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Edit entry",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/entries/{{entry_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "entries",
+                "{{entry_id}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"New title\",\n  \"body\": \"New text\",\n  \"visibility\": \"public\",\n  \"allow_comments\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete entry",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/entries/{{entry_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "entries",
+                "{{entry_id}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories/{{kind}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories",
+                "{{kind}}"
+              ],
+              "query": [
+                {
+                  "key": "include_archived",
+                  "value": "false",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Blog subscription state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/people/{{user_id}}/blog-subscription",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "people",
+                "{{user_id}}",
+                "blog-subscription"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Subscribe to blog",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/people/{{user_id}}/blog-subscription",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "people",
+                "{{user_id}}",
+                "blog-subscription"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Unsubscribe from blog",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/people/{{user_id}}/blog-subscription",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "people",
+                "{{user_id}}",
+                "blog-subscription"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Entry comments (threaded)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/entries/{{entry_id}}/comments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "entries",
+                "{{entry_id}}",
+                "comments"
+              ],
+              "query": [
+                {
+                  "key": "threaded",
+                  "value": "true",
+                  "disabled": false
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Post entry comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/entries/{{entry_id}}/comments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "entries",
+                "{{entry_id}}",
+                "comments"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body\": \"Comment\",\n  \"media\": [],\n  \"parent_id\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get comment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/comments/{{comment_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "comments",
+                "{{comment_id}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Edit comment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/comments/{{comment_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "comments",
+                "{{comment_id}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body\": \"Edited comment\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete comment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/comments/{{comment_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "comments",
+                "{{comment_id}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Pin comment",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/entries/{{entry_id}}/comments/{{comment_id}}/pin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "entries",
+                "{{entry_id}}",
+                "comments",
+                "{{comment_id}}",
+                "pin"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Unpin comment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/entries/{{entry_id}}/comments/{{comment_id}}/pin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "entries",
+                "{{entry_id}}",
+                "comments",
+                "{{comment_id}}",
+                "pin"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "React to comment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/comments/{{comment_id}}/reaction",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "comments",
+                "{{comment_id}}",
+                "reaction"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reaction\": \"🔥\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Add entry mark",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/entries/{{entry_id}}/marks/{{mark}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "entries",
+                "{{entry_id}}",
+                "marks",
+                "{{mark}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Remove entry mark",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/entries/{{entry_id}}/marks/{{mark}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "entries",
+                "{{entry_id}}",
+                "marks",
+                "{{mark}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Layout tags",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/layout-tags",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "layout-tags"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chat",
+      "item": [
+        {
+          "name": "Conversations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chat/conversations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "conversations"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Open conversation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chat/conversations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "conversations"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"{{user_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete conversation",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chat/conversations/{{conversation_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "conversations",
+                "{{conversation_id}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Candidates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chat/candidates",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "candidates"
+              ],
+              "query": [
+                {
+                  "key": "view",
+                  "value": "new",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chat/conversations/{{conversation_id}}/messages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "conversations",
+                "{{conversation_id}}",
+                "messages"
+              ],
+              "query": [
+                {
+                  "key": "before",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Send message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chat/conversations/{{conversation_id}}/messages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "conversations",
+                "{{conversation_id}}",
+                "messages"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": \"{{$guid}}\",\n  \"body\": \"Hello\",\n  \"reply_to\": null,\n  \"media\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Message action",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chat/conversations/{{conversation_id}}/messages/{{message_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "conversations",
+                "{{conversation_id}}",
+                "messages",
+                "{{message_id}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"react\",\n  \"reaction\": \"❤️\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Conversation preferences",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chat/conversations/{{conversation_id}}/preferences",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "conversations",
+                "{{conversation_id}}",
+                "preferences"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"read_through\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Summary counters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "summary"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Notification feed",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notifications"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "activity",
+                  "disabled": false
+                },
+                {
+                  "key": "before",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Acknowledge notifications",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/ack",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "ack"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ids\": [\n    \"138490\"\n  ],\n  \"state\": \"seen\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Notification settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "settings"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Update notification settings",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "settings"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"messages\": true,\n  \"friends\": true,\n  \"relationships\": true,\n  \"activity\": true,\n  \"previews\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Friends & Social",
+      "item": [
+        {
+          "name": "Friend requests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/me/requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "requests"
+              ],
+              "query": [
+                {
+                  "key": "direction",
+                  "value": "incoming",
+                  "disabled": false
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Add friend / accept",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/me/friends/{{user_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "friends",
+                "{{user_id}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Remove friend / cancel",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/me/friends/{{user_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "friends",
+                "{{user_id}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Favorites",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/me/favorites",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "favorites"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Add favorite",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/me/favorites/{{user_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "favorites",
+                "{{user_id}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Remove favorite",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/me/favorites/{{user_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "favorites",
+                "{{user_id}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Blocks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/me/blocks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "blocks"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Block user",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/me/blocks/{{user_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "blocks",
+                "{{user_id}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Unblock user",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/me/blocks/{{user_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "blocks",
+                "{{user_id}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Relationships",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/me/relationships",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "relationships"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Request relationship",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/me/relationships",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "relationships"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"{{user_id}}\",\n  \"label\": \"Partner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Accept relationship",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/me/relationships/{{relationship_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "relationships",
+                "{{relationship_id}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Decline / end relationship",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/me/relationships/{{relationship_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "relationships",
+                "{{relationship_id}}"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Media",
+      "item": [
+        {
+          "name": "Upload image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/media",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "media"
+              ]
+            },
+            "description": "multipart/form-data with field \"file\" (JPEG/PNG/WebP/GIF, up to 10 MiB)."
+          }
+        },
+        {
+          "name": "Media status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/media/{{media_id}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "media",
+                "{{media_id}}",
+                "status"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Get image",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/media/{{media_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "media",
+                "{{media_id}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Blocked avatar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/media/blocked-avatar/{{user_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "media",
+                "blocked-avatar",
+                "{{user_id}}"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ads",
+      "item": [
+        {
+          "name": "Ad playlist",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ads/playlist/{{placement}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ads",
+                "playlist",
+                "{{placement}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Banner image",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ads/banners/{{banner_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ads",
+                "banners",
+                "{{banner_id}}"
+              ],
+              "query": [
+                {
+                  "key": "still",
+                  "value": "false",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Ad event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ads/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ads",
+                "events"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"banner_id\": \"{{banner_id}}\",\n  \"placement\": \"blog\",\n  \"kind\": \"impression\",\n  \"visitor\": \"{{$guid}}\",\n  \"token\": \"<token>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports & Support",
+      "item": [
+        {
+          "name": "Create report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reports",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reports"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"rules\",\n  \"entry_id\": \"{{entry_id}}\",\n  \"profile_target\": null,\n  \"reason\": \"spam\",\n  \"content_url\": null,\n  \"contact_email\": null,\n  \"full_name\": null,\n  \"country\": null,\n  \"good_faith\": true,\n  \"related_case\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Report status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-SpaceTen-Request",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reports/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reports",
+                "status"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"case_code\": \"<case_code>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Donations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/support/donations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "support",
+                "donations"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    }
+  ]
+}

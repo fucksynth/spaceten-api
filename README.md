@@ -51,6 +51,9 @@ three things everybody trips over:
 | [reports](docs/reports.md) | reports |
 | [site-limits](docs/site-limits.md) | what html and css a profile may have, field lengths |
 | [frontend](docs/frontend.md) | the site's page addresses, classes and events |
+| [examples-curl](docs/examples-curl.md) | copy-paste curl commands with real outputs (checked 17 dec) |
+| [infrastructure](infrastructure.md) | the server behind the site: ip, hosting, nginx, tls, headers, caching |
+| [postman](postman/README.md) | postman collection: 89 requests in 9 folders, ready to import |
 
 ## how sure we are
 
@@ -62,6 +65,20 @@ every bit has a mark on it:
 
 the site changes without a warning. found something that's off? open an issue or a pull request.
 moderator endpoints aren't in here.
+
+## tools
+
+- **postman**: import [`postman/Spaceten API.postman_collection.json`](postman/Spaceten%20API.postman_collection.json).
+  public requests work right away; for the rest paste your session cookie into the `cookie` variable —
+  the collection adds `Origin` and `X-SpaceTen-Request` on its own.
+- **curl**: [`docs/examples-curl.md`](docs/examples-curl.md) has tested commands for public reads, errors,
+  login with a cookie jar, uploads and the websocket handshake.
+
+## the server behind it
+
+[`infrastructure.md`](infrastructure.md): the ip belongs to a u1host kvm vps in frankfurt, nginx in front,
+a short-lived let's encrypt certificate issued for the bare ip, the full list of security headers and cache
+rules. checked 17 dec 2026.
 
 ## be nice
 

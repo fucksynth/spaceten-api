@@ -195,6 +195,22 @@ if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail);
 - Между 09.12 и 15.12 сайт заметно поменялся: появились разделы бюллетеней, картинки в блогах, `sensitive_content`, полное удаление беседы; капча теперь и при создании темы форума. Перед новой программой стоит сверить код сайта ещё раз.
 - К 16.12 добавились оформление текста в блогах и бюллетенях ([entries-blog-bulletins-forum.md](entries-blog-bulletins-forum.md#оформление-текста)) и баннеры ([ads.md](ads.md)). Старые адреса, параметры и сокеты не изменились.
 
+## Перепроверено 17.12.2026
+
+Живые запросы без входа (полные команды и ответы — в [examples-curl.md](examples-curl.md)):
+
+- `GET /auth/me` → `401 {"detail":"Sign in to continue."}`;
+- `POST /entries` с `X-SpaceTen-Request: 1`, но без `Origin` → `403 {"detail":"Request origin could not be verified."}`; с `Origin: https://144.31.192.138` и без cookie → `401 {"detail":"Sign in to continue."}`;
+- `GET /people?limit=100` → `422`, `Input should be less than or equal to 48`;
+- `GET /people?limit=2` → массив из двух карточек, `cache-control: private, no-store`, все заголовки безопасности на месте (см. [infrastructure.md](../infrastructure.md));
+- `GET /layout-tags` → 24 тега, верхние: `layout` 30, `dark` 21, `2000s` 19, `black` 19, `minimal` 15;
+- `GET /ads/playlist/blog` → один баннер (`Krianse VPN`, 468×60, `animated: false`, `ends_at` 2026-12-20);
+- `GET /support/donations` → `USDT/TON`, `options`: `GRAM/TON` и `USDT/TRC20`;
+- `GET /auth/captcha` → `{id, image}` (PNG 128×37 в data URL);
+- `GET /media/{id}` → `200`, `Content-Type: image/webp`, 108 880 байт; уменьшенных вариантов по-прежнему нет.
+
+Новое в репозитории: [examples-curl.md](examples-curl.md) (команды curl), [postman/](../postman/README.md) (коллекция на 89 запросов), [infrastructure.md](../infrastructure.md) (хостинг, nginx, TLS, заголовки).
+
 ## Прочее
 
 ### GET /support/donations

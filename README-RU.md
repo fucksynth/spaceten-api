@@ -47,6 +47,9 @@ await fetch("/api/v1/me/profile", {
 | [reports](docs/reports.md) | жалобы |
 | [site-limits](docs/site-limits.md) | что можно в html и css профиля, длины полей |
 | [frontend](docs/frontend.md) | адреса страниц сайта, классы и события |
+| [examples-curl](docs/examples-curl.md) | готовые команды curl с настоящими ответами (проверено 17.12) |
+| [infrastructure](infrastructure.md) | сервер за сайтом: ip, хостинг, nginx, tls, заголовки, кэширование |
+| [postman](postman/README.md) | коллекция postman: 89 запросов в 9 папках, можно сразу импортировать |
 
 ## насколько этому верить
 
@@ -58,6 +61,20 @@ await fetch("/api/v1/me/profile", {
 
 сайт меняется без предупреждения. нашёл, что не сходится, — кидай issue или pull request.
 адреса для модераторов мы сюда не кладём.
+
+## инструменты
+
+- **postman**: импортируй [`postman/Spaceten API.postman_collection.json`](postman/Spaceten%20API.postman_collection.json).
+  публичные запросы работают сразу; для остальных вставь cookie сессии в переменную `cookie` —
+  `Origin` и `X-SpaceTen-Request` коллекция добавляет сама.
+- **curl**: в [`docs/examples-curl.md`](docs/examples-curl.md) проверенные команды для публичных чтений,
+  ошибок, входа через cookie-jar, загрузки картинок и рукопожатия websocket.
+
+## сервер за сайтом
+
+[`infrastructure.md`](infrastructure.md): ip принадлежит kvm-vps у u1host во франкфурте, спереди nginx,
+короткоживущий сертификат let's encrypt на голый ip, полный список заголовков безопасности и правила
+кэширования. проверено 17.12.2026.
 
 ## по-человечески
 
