@@ -9,6 +9,8 @@ it can do ourselves: from the site's code, from real answers and from what our o
 **the pages themselves are in russian for now.** paths, fields and code are the same in any language, and a
 translator handles the rest.
 
+using rust? [the client and examples](rust/README.md) are in `rust/`. try it without logging in — `cd rust`, then `cargo run --locked --example browse`.
+
 ## where to start
 
 ```js

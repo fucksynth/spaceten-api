@@ -1,0 +1,21 @@
+[package]
+name = "spaceten-api"
+version = "0.1.0"
+edition = "2024"
+description = "a client for spaceten: every endpoint with types, both websockets, uploads, paging"
+license = "MIT"
+keywords = ["spaceten", "api", "client", "websocket"]
+categories = ["api-bindings"]
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# blocking http. native-tls = the certificates your system already trusts
+ureq = { version = "2.12", default-features = false, features = ["native-tls", "proxy-from-env"] }
+native-tls = "0.2"
+tungstenite = { version = "0.30", default-features = false, features = ["handshake", "native-tls"] }
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
